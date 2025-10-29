@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Kode Prefix</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    label, select, input, button {
+      display: block;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h3>Panduan Kodefikasi Produk</h3>
+
+  <label>Line:</label>
+  <select id="line">
+    <option value="D">Line 4</option>
+    <option value="F">Line 6</option>
+    <option value="G">Line 7</option>
+    <option value="i">Line 9</option>
+  </select>
+
+  <label>Shift:</label>
+  <select id="shift">
+    <option value="1">Shift 1</option>
+    <option value="2">Shift 2</option>
+  </select>
+
+  <label>Group:</label>
+  <select id="group">
+    <option value="A">A</option>
+    <option value="B">B</option>
+  </select>
+
+  <label>Tanggal Produksi:</label>
+  <input type="date" id="tanggal">
+
+  <button id="btn">Buat Kode Produksi</button>
+
+  <p id="hasil"></p>
+
+  <script>
+    document.getElementById("btn").addEventListener("click", function() {
+      const line = document.getElementById("line").value;
+      const shift = document.getElementById("shift").value;
+      const group = document.getElementById("group").value;
+      const tanggal = document.getElementById("tanggal").value;
+
+      if (!line || !shift || !group || !tanggal) {
+        document.getElementById("hasil").innerText = "Lengkapi semua dulu ya!";
+        return;
+      }
+
+      const prod = new Date(tanggal);
+      const dd = prod.getDate();
+      const mm = prod.getMonth() + 1;
+      const yyyy = prod.getFullYear();
+
+      const custom = [
+        [31,1],[29,2],[31,12],[29,6],[30,6],[31,8],[31,10]
+      ];
+
+      const exp = new Date(prod);
+      exp.setMonth(exp.getMonth() + 8);
+
+      let prefix = "";
+      const isCustom = custom.some(([d,m]) => d === dd && m === mm);
+      if (isCustom) {
+        prefix = "X";
+        exp.setDate(1);
+      }
+
+      const ed = String(exp.getDate()).padStart(2,"0");
+      const em = String(exp.getMonth() + 1).padStart(2,"0");
+      const ey = exp.getFullYear();
+
+      const kode = `${prefix}${line}${shift}${group}${ed}${em}${ey}`;
+      document.getElementById("hasil").innerText = `Kode Expired: ${kode}`;
+    });
+  </script>
+</body>
+</html>
